@@ -1,0 +1,118 @@
+---
+import { buttonVariants } from '@heroui/styles';
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+
+const arrowBtnClass = `${buttonVariants({ variant: 'ghost', isIconOnly: true, size: 'sm' })} text-muted`;
+
+const slides = [
+	{
+		title: 'Every format, one workspace',
+		description: 'Convert images, documents, audio, video, and archives without installing separate tools.',
+		ariaLabel: 'WinCipher multi-format conversion placeholder',
+	},
+	{
+		title: 'Entirely offline & private',
+		description: 'All processing runs locally on your Windows PC—your files never leave your device.',
+		ariaLabel: 'WinCipher offline processing placeholder',
+	},
+	{
+		title: 'Instant drag-and-drop batching',
+		description: 'Drop a single file or a full folder and convert everything in one click.',
+		ariaLabel: 'WinCipher batch conversion placeholder',
+	},
+	{
+		title: 'No caps, no subscriptions',
+		description: 'Unlimited conversions with no file-size limits, queues, or cloud accounts.',
+		ariaLabel: 'WinCipher unlimited conversions placeholder',
+	},
+];
+---
+
+<section id="experience" class="bg-background py-18 sm:py-24" data-theme="dark">
+	<div class="mx-auto flex w-full max-w-[1120px] flex-col items-center px-6">
+		<div class="mx-auto mb-9 max-w-[560px] text-center">
+			<h2 class="mb-3 text-[clamp(1.85rem,3.2vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-foreground">
+				Unlimited File Format Conversions
+			</h2>
+			<p class="text-[0.92rem] leading-relaxed text-muted">
+				Convert images, documents, audio, video, and archives entirely offline on Windows.
+			</p>
+		</div>
+
+		<div class="flex w-full max-w-[560px] flex-col items-center" data-carousel>
+			<div
+				class="aspect-[16/10] w-full rounded-2xl border border-border bg-surface-tertiary"
+				role="img"
+				aria-label={slides[0].ariaLabel}
+				data-carousel-frame
+			></div>
+
+			<div class="mt-6 max-w-[480px] text-center">
+				<h3 class="mb-1.5 text-base font-bold text-foreground" data-carousel-title>
+					{slides[0].title}
+				</h3>
+				<p class="text-[0.82rem] leading-normal text-muted" data-carousel-desc>
+					{slides[0].description}
+				</p>
+			</div>
+
+			<div class="mt-5 inline-flex items-center gap-3" aria-label="Carousel navigation">
+				<button type="button" class={arrowBtnClass} aria-label="Previous slide" data-carousel-prev>
+					<ArrowLeft size={16} aria-hidden="true" />
+				</button>
+
+				<div class="inline-flex items-center gap-2" role="tablist" aria-label="Feature slides">
+					{
+						slides.map((slide, index) => (
+							<button
+								type="button"
+								role="tab"
+								aria-selected={index === 0 ? 'true' : 'false'}
+								aria-label={`Slide ${index + 1}: ${slide.title}`}
+								class="h-[3px] w-[26px] cursor-pointer rounded-full bg-border transition-colors duration-200 aria-selected:bg-accent"
+								data-carousel-dot={index}
+							/>
+						))
+					}
+				</div>
+
+				<button type="button" class={arrowBtnClass} aria-label="Next slide" data-carousel-next>
+					<ArrowRight size={16} aria-hidden="true" />
+				</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script define:vars={{ slides }}>
+	const root = document.querySelector('[data-carousel]');
+	if (root) {
+		const frame = root.querySelector('[data-carousel-frame]');
+		const titleEl = root.querySelector('[data-carousel-title]');
+		const descEl = root.querySelector('[data-carousel-desc]');
+		const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
+		const prevBtn = root.querySelector('[data-carousel-prev]');
+		const nextBtn = root.querySelector('[data-carousel-next]');
+
+		let activeIndex = 0;
+
+		const renderSlide = (nextIndex) => {
+			activeIndex = (nextIndex + slides.length) % slides.length;
+			const current = slides[activeIndex];
+			if (titleEl) titleEl.textContent = current.title;
+			if (descEl) descEl.textContent = current.description;
+			if (frame) frame.setAttribute('aria-label', current.ariaLabel);
+
+			dots.forEach((dot, idx) => {
+				const isCurrent = idx === activeIndex;
+				dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+			});
+		};
+
+		prevBtn?.addEventListener('click', () => renderSlide(activeIndex - 1));
+		nextBtn?.addEventListener('click', () => renderSlide(activeIndex + 1));
+		dots.forEach((dot, idx) => {
+			dot.addEventListener('click', () => renderSlide(idx));
+		});
+	}
+</script>

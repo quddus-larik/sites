@@ -1,0 +1,76 @@
+---
+import "lenis/dist/lenis.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import ShowcaseSection from "../components/ShowcaseSection.astro";
+import ExperienceCarousel from "../components/ExperienceCarousel.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+---
+
+<html lang="en" class="font-sans antialiased">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="generator" content={Astro.generator} />
+        <title>WinCipher — Minimal, offline Windows file converter</title>
+    </head>
+    <body class="min-h-screen overflow-x-hidden bg-background text-foreground">
+        <Header />
+
+        <main>
+            <Hero />
+
+            <ShowcaseSection
+                id="overview"
+                title="Minimal Design"
+                subtitle="A clean, focused Windows interface built around drag-and-drop simplicity with zero clutter."
+                bgClass="bg-background"
+                mediaSrc="/ui.gif"
+                mediaLabel="WinCipher minimal design UI animation"
+            />
+
+            <ShowcaseSection
+                title="Quick Conversions"
+                subtitle="Right-click any file in File Explorer and convert formats instantly from the Windows context menu."
+                bgClass="bg-background-secondary"
+                mediaSrc="/instant-mode-ui.gif"
+                mediaLabel="WinCipher quick conversions via Windows context menu animation"
+            />
+
+            <!-- <ExperienceCarousel />
+
+            <FeatureGrid /> -->
+        </main>
+
+        <footer
+            class="border-t border-separator bg-foreground py-5 text-center"
+            data-theme="dark"
+        >
+            <p class="mx-auto max-w-[1120px] px-6 text-xs text-muted">
+                Developed and Designed by{" "}
+                <a
+                    href="https://quddus.is-a.dev/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-background underline underline-offset-4 transition-colors hover:text-accent"
+                >
+                    Quddus
+                </a>
+            </p>
+        </footer>
+
+        <script>
+            import Lenis from "lenis";
+
+            new Lenis({
+                autoRaf: true,
+                anchors: true,
+                lerp: 0.085,
+                smoothWheel: true,
+            });
+        </script>
+    </body>
+</html>

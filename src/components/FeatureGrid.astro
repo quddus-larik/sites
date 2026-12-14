@@ -1,0 +1,79 @@
+---
+import { Pause } from '@lucide/astro';
+
+const features = [
+	{
+		title: 'Batch Drop',
+		description: 'Drop multiple files or folders at once and convert them all in one pass.',
+		hasHelpIcon: false,
+		ariaLabel: 'Batch Drop preview placeholder',
+	},
+	{
+		title: 'Zero Cloud Uploads',
+		description: 'Everything processes natively on your PC so sensitive files stay private.',
+		hasHelpIcon: false,
+		ariaLabel: 'Offline privacy preview placeholder',
+	},
+	{
+		title: 'Format Presets',
+		description: 'Pick common output targets in a click or fine-tune quality and compression.',
+		hasHelpIcon: false,
+		ariaLabel: 'Format presets preview placeholder',
+	},
+	{
+		title: 'Built for Windows',
+		description: 'Lightweight native installer that launches fast and stays out of your way.',
+		hasHelpIcon: true,
+		ariaLabel: 'Windows native performance preview placeholder',
+	},
+];
+---
+
+<section id="more" class="bg-background-secondary py-18 sm:py-24" data-theme="dark">
+	<div class="mx-auto flex w-full max-w-[1120px] flex-col items-center px-6">
+		<div class="mx-auto mb-9 max-w-[560px] text-center">
+			<h2 class="mb-3 text-[clamp(1.85rem,3.2vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-foreground">
+				Yup, there's more.
+			</h2>
+			<p class="text-[0.92rem] leading-relaxed text-muted">
+				Here's a peek at what WinCipher comes with out of the box:
+			</p>
+		</div>
+
+		<div class="grid w-full max-w-[580px] grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8">
+			{
+				features.map((feature) => (
+					<article class="flex flex-col">
+						<div
+							class="group flex aspect-[16/10] w-full items-center justify-center rounded-xl border border-border bg-surface-tertiary"
+							role="img"
+							aria-label={feature.ariaLabel}
+						>
+							<div
+								class="chip chip--sm border border-border bg-overlay/85 px-3 py-1 text-[0.72rem] text-overlay-foreground backdrop-blur-md transition duration-200 group-hover:scale-[1.03] group-hover:bg-overlay"
+								aria-hidden="true"
+							>
+								<Pause size={10} aria-hidden="true" />
+								<span class="chip__label">Hover to play</span>
+							</div>
+						</div>
+
+						<h3 class="mt-3 inline-flex items-center gap-1.5 text-[0.92rem] font-bold text-foreground">
+							<span>{feature.title}</span>
+							{feature.hasHelpIcon && (
+								<span
+									class="chip chip--sm size-4 justify-center rounded-full bg-default p-0 text-[0.65rem] font-semibold leading-none text-default-foreground"
+									title="Runs natively offline on Windows 10 & 11"
+									aria-label="Runs natively offline on Windows 10 & 11"
+								>
+									?
+								</span>
+							)}
+						</h3>
+						<p class="mt-1 text-[0.78rem] leading-[1.48] text-muted">{feature.description}</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

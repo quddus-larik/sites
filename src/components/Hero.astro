@@ -1,0 +1,56 @@
+---
+import { buttonVariants } from "@heroui/styles";
+import { ArrowUpRight } from "@lucide/astro";
+import GradientWaves from "./bits/gradiant-waves";
+
+const primaryBtnClass = `${buttonVariants({ variant: "primary", size: "lg" })} px-6 font-semibold`;
+const arrowBtnClass = `${buttonVariants({ variant: "primary", isIconOnly: true, size: "lg" })} shrink-0`;
+---
+
+<section
+    id="introduction"
+    class="relative overflow-hidden bg-background pt-12 text-foreground"
+    data-theme="light"
+>
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <GradientWaves
+            client:load
+            lightMode={true}
+            horizonColor="#f96d3b"
+            waveColor="#ff9468"
+            crestColor="#fff2ec"
+            backgroundColor="transparent"
+            opacity={0.5}
+            brightness={0.95}
+            speed={0.35}
+        />
+    </div>
+
+    <div class="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center px-6 text-center">
+        <div class="flex max-w-[720px] flex-col items-center">
+            <h1 class="mb-4.5 text-[clamp(2.4rem,5vw,3.85rem)] font-bold leading-[1.08] tracking-[-0.03em] text-foreground">
+                Drop Your Files In,
+                <br />
+                Convert With WinCipher
+            </h1>
+            <p class="mb-7 max-w-[560px] text-[0.96rem] leading-relaxed text-muted">
+                A minimal Windows app that converts files into other formats
+                quickly, privately, and entirely offline. Just install, drop
+                your files in, and convert with WinCipher.
+            </p>
+            <div class="inline-flex items-center justify-center gap-2">
+                <a href="#overview" class={primaryBtnClass}>
+                    Explore
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-9 w-full max-w-[880px] rounded-t-[18px] border border-b-0 border-border bg-surface-secondary px-2 pt-2 shadow-surface sm:mt-12 sm:rounded-t-[22px] sm:px-2.5 sm:pt-2.5">
+            <img
+                src="/wincipher-ui-half.png"
+                alt="WinCipher Windows application interface showing PDF, JPEG, and MP3 file conversions"
+                class="block h-auto w-full rounded-t-xl border border-b-0 border-border sm:rounded-t-[14px]"
+            />
+        </div>
+    </div>
+</section>

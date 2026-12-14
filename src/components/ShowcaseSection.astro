@@ -1,0 +1,45 @@
+---
+interface Props {
+	id?: string;
+	title: string;
+	subtitle: string;
+	caption?: string;
+	bgClass: string;
+	mediaLabel: string;
+	mediaSrc?: string;
+}
+
+const { id, title, subtitle, caption, bgClass, mediaLabel, mediaSrc } = Astro.props;
+---
+
+<section id={id} class={`py-18 sm:py-24 ${bgClass}`} data-theme="dark">
+	<div class="mx-auto flex w-full max-w-[1120px] flex-col items-center px-6">
+		<div class="mx-auto mb-9 max-w-[560px] text-center">
+			<h2 class="mb-3 text-[clamp(1.85rem,3.2vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-foreground">
+				{title}
+			</h2>
+			<p class="text-[0.92rem] leading-relaxed text-muted">{subtitle}</p>
+		</div>
+
+		{
+			mediaSrc ? (
+				<div class="w-full max-w-[640px] overflow-hidden rounded-2xl border border-border bg-surface-tertiary">
+					<img
+						src={mediaSrc}
+						alt={mediaLabel}
+						class="block h-auto w-full"
+						loading="lazy"
+					/>
+				</div>
+			) : (
+				<div
+					class="aspect-[16/10] w-full max-w-[640px] rounded-2xl border border-border bg-surface-tertiary"
+					role="img"
+					aria-label={mediaLabel}
+				></div>
+			)
+		}
+
+		{caption && <p class="mt-4.5 text-center text-xs text-muted">{caption}</p>}
+	</div>
+</section>
