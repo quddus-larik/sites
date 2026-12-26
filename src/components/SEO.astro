@@ -1,0 +1,78 @@
+---
+interface Props {
+    title: string;
+    description: string;
+    siteName?: string;
+    image?: string;
+    imageAlt?: string;
+    imageWidth?: number;
+    imageHeight?: number;
+    imageType?: string;
+    type?: "website" | "article";
+    canonicalUrl?: string;
+    noindex?: boolean;
+    themeColor?: string;
+    jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+    title,
+    description,
+    siteName = "WinCipher",
+    image = "/wincipher-ui-half.png",
+    imageAlt = "WinCipher Windows application interface showing PDF, JPEG, and MP3 file conversions",
+    imageWidth = 1072,
+    imageHeight = 665,
+    imageType = "image/png",
+    type = "website",
+    canonicalUrl,
+    noindex = false,
+    themeColor = "#f96d3b",
+    jsonLd,
+} = Astro.props;
+
+const baseUrl = Astro.site ?? Astro.url;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, baseUrl).href;
+const ogImage = new URL(image, baseUrl).href;
+const serializedJsonLd = jsonLd
+    ? JSON.stringify(jsonLd).replace(/</g, "\\u003c")
+    : null;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+<meta name="theme-color" content={themeColor} />
+<link rel="canonical" href={canonical} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="apple-touch-icon" href="/128x128@2x.png" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={imageAlt} />
+{imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+{imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+{imageType && <meta property="og:image:type" content={imageType} />}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+{
+    serializedJsonLd && (
+        <script
+            is:inline
+            type="application/ld+json"
+            set:html={serializedJsonLd}
+        />
+    )
+}

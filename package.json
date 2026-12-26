@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
     "@heroui/styles": "^3.2.9",
     "@lucide/astro": "^1.91.0",
     "@tailwindcss/vite": "^4.3.5",
