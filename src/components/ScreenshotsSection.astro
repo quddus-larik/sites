@@ -1,0 +1,66 @@
+---
+interface Screenshot {
+	src: string;
+	alt: string;
+	title: string;
+	caption: string;
+}
+
+const screenshots: Screenshot[] = [
+	{
+		src: "/wincipher-ms-store-01-hero.png",
+		alt: "WinCipher main desktop window showing PDF, JPEG, and MP3 offline conversions with batch convert and optimize controls",
+		title: "Every format, fully offline",
+		caption: "Convert PDFs, images, and audio locally with page selection, batch conversion, and optimization.",
+	},
+	{
+		src: "/wincipher-ms-store-02-explorer.png",
+		alt: "Windows File Explorer context menu displaying WinCipher's Convert submenu with BMP, GIF, PNG, TIFF, and WEBP options",
+		title: "Right-click from File Explorer",
+		caption: "Pick an output format directly from the Windows context menu without opening the main window.",
+	},
+];
+---
+
+<section id="screenshots" class="bg-background py-18 sm:py-24" data-theme="dark">
+	<div class="mx-auto flex w-full max-w-[1120px] flex-col items-center px-6">
+		<div class="mx-auto mb-10 max-w-[560px] text-center sm:mb-12">
+			<h2 class="mb-3 text-[clamp(1.85rem,3.2vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-foreground">
+				Screenshots
+			</h2>
+			<p class="text-[0.92rem] leading-relaxed text-muted">
+				A closer look at WinCipher's minimal workspace and Windows File Explorer integration.
+			</p>
+		</div>
+
+		<div class="grid w-full grid-cols-1 gap-8 md:grid-cols-2 lg:gap-8">
+			{
+				screenshots.map((shot) => (
+					<figure class="flex flex-col">
+						<a
+							href={shot.src}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="group block overflow-hidden rounded-2xl border border-border bg-surface-tertiary transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+							aria-label={`View full-size screenshot: ${shot.title}`}
+						>
+							<img
+								src={shot.src}
+								alt={shot.alt}
+								width="1920"
+								height="1080"
+								loading="lazy"
+								decoding="async"
+								class="block aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+							/>
+						</a>
+						<figcaption class="mt-4">
+							<h3 class="text-base font-bold text-foreground">{shot.title}</h3>
+							<p class="mt-1 text-[0.84rem] leading-relaxed text-muted">{shot.caption}</p>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</section>
