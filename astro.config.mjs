@@ -1,6 +1,7 @@
 // @ts-check
-import { readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
@@ -34,5 +35,17 @@ export default defineConfig({
 			priority: 1.0,
 			lastmod: new Date(),
 		}),
+		{
+			name: 'alias-sitemap-xml',
+			hooks: {
+				'astro:build:done': ({ dir }) => {
+					const source = fileURLToPath(new URL('sitemap-0.xml', dir));
+					const target = fileURLToPath(new URL('sitemap.xml', dir));
+					if (existsSync(source)) {
+						copyFileSync(source, target);
+					}
+				},
+			},
+		},
 	],
 });
