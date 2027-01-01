@@ -7,9 +7,11 @@ interface Props {
 	bgClass: string;
 	mediaLabel: string;
 	mediaSrc?: string;
+	posterSrc?: string;
 }
 
-const { id, title, subtitle, caption, bgClass, mediaLabel, mediaSrc } = Astro.props;
+const { id, title, subtitle, caption, bgClass, mediaLabel, mediaSrc, posterSrc } = Astro.props;
+const isVideo = Boolean(mediaSrc && /\.(mp4|webm)$/i.test(mediaSrc));
 ---
 
 <section id={id} class={`py-18 sm:py-24 ${bgClass}`} data-theme="dark">
@@ -24,12 +26,26 @@ const { id, title, subtitle, caption, bgClass, mediaLabel, mediaSrc } = Astro.pr
 		{
 			mediaSrc ? (
 				<div class="w-full max-w-[640px] overflow-hidden rounded-2xl border border-border bg-surface-tertiary">
-					<img
-						src={mediaSrc}
-						alt={mediaLabel}
-						class="block h-auto w-full"
-						loading="lazy"
-					/>
+					{isVideo ? (
+						<video
+							src={mediaSrc}
+							poster={posterSrc}
+							autoplay
+							muted
+							loop
+							playsinline
+							preload="metadata"
+							aria-label={mediaLabel}
+							class="block h-auto w-full"
+						></video>
+					) : (
+						<img
+							src={mediaSrc}
+							alt={mediaLabel}
+							class="block h-auto w-full"
+							loading="lazy"
+						/>
+					)}
 				</div>
 			) : (
 				<div
