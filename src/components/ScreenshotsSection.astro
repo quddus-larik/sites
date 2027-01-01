@@ -19,14 +19,26 @@ const screenshots: Screenshot[] = [
 		title: "Right-click from File Explorer",
 		caption: "Pick an output format directly from the Windows context menu without opening the main window.",
 	},
+	{
+		src: "/wincipher-ms-store-03-speed.png",
+		alt: "WinCipher architecture graphic showing a native Rust engine combined with a lightweight Tauri desktop shell for fast offline Windows conversions",
+		title: "Built with Rust, built for speed",
+		caption: "A native Rust core in a lightweight Tauri app — no uploads, no browser tab, runs entirely on your PC.",
+	},
+	{
+		src: "/wincipher-ms-store-04-opensource.png",
+		alt: "WinCipher open-source GitHub showcase highlighting inspecting the code, sending pull requests, and forking with no hidden tracking",
+		title: "Open source, built in public",
+		caption: "Read the code, report issues, fork it, or send pull requests on GitHub with no hidden tracking.",
+	},
 ];
 ---
 
-<section id="screenshots" class="bg-background py-18 sm:py-24" data-theme="dark">
+<section id="features" class="bg-background py-18 sm:py-24" data-theme="dark">
 	<div class="mx-auto flex w-full max-w-[1120px] flex-col items-center px-6">
 		<div class="mx-auto mb-10 max-w-[560px] text-center sm:mb-12">
 			<h2 class="mb-3 text-[clamp(1.85rem,3.2vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-foreground">
-				Screenshots
+				Features
 			</h2>
 			<p class="text-[0.92rem] leading-relaxed text-muted">
 				A closer look at WinCipher's minimal workspace and Windows File Explorer integration.
@@ -37,13 +49,7 @@ const screenshots: Screenshot[] = [
 			{
 				screenshots.map((shot) => (
 					<figure class="flex flex-col">
-						<a
-							href={shot.src}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="group block overflow-hidden rounded-2xl border border-border bg-surface-tertiary transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-							aria-label={`View full-size screenshot: ${shot.title}`}
-						>
+						<div class="overflow-hidden rounded-2xl border border-border bg-surface-tertiary">
 							<img
 								src={shot.src}
 								alt={shot.alt}
@@ -51,9 +57,9 @@ const screenshots: Screenshot[] = [
 								height="1080"
 								loading="lazy"
 								decoding="async"
-								class="block aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+								class="block aspect-video w-full object-cover"
 							/>
-						</a>
+						</div>
 						<figcaption class="mt-4">
 							<h3 class="text-base font-bold text-foreground">{shot.title}</h3>
 							<p class="mt-1 text-[0.84rem] leading-relaxed text-muted">{shot.caption}</p>
